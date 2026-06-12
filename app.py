@@ -19,10 +19,30 @@ st.set_page_config(
     }
 )
 
-# ── Load CSS ──────────────────────────────────────────────────────────────
+import base64
+
+# ── Load CSS & Background ──────────────────────────────────────────────────
+def get_base64_image(image_path):
+    if os.path.exists(image_path):
+        with open(image_path, "rb") as img_file:
+            return base64.b64encode(img_file.read()).decode()
+    return ""
+
 def load_css(file_name):
     with open(file_name, encoding="utf-8") as f:
-        st.markdown(f'<style>{f.read()}</style>', unsafe_allow_html=True)
+        css_content = f.read()
+    
+    bg_path = os.path.join(os.path.dirname(__file__), "assets", "background.jpg")
+    bg_base64 = get_base64_image(bg_path)
+    if bg_base64:
+        css_content += f"""
+        .stApp {{
+            background: linear-gradient(rgba(8, 13, 20, 0.88), rgba(9, 21, 16, 0.94)), 
+                        url("data:image/jpeg;base64,{bg_base64}") no-repeat center center fixed !important;
+            background-size: cover !important;
+        }}
+        """
+    st.markdown(f'<style>{css_content}</style>', unsafe_allow_html=True)
 
 css_path = os.path.join(os.path.dirname(__file__), "assets", "styles.css")
 if os.path.exists(css_path):
