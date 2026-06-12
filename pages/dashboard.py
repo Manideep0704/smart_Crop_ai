@@ -190,7 +190,8 @@ def show_dashboard():
         showscale=True
     ))
     fig7.update_layout(**PLOTLY_DARK, height=320, margin=dict(t=20,b=20,l=20,r=20),
-                       title='', xaxis=dict(side='bottom'))
+                       title='')
+    fig7.update_xaxes(side='bottom')
     st.plotly_chart(fig7, use_container_width=True)
 
 
