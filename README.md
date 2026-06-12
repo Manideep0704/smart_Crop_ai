@@ -1,132 +1,105 @@
 # 🌱 Smart Crop Doctor – AI Agriculture Intelligence Platform
 
-## Project Goal
+Smart Crop Doctor is an AI-powered agriculture intelligence application designed to assist Indian farmers in diagnosing crop diseases, receiving AI-generated treatment recommendations in their local language, interacting with an AI advisor, and providing feedback to improve prediction accuracy. 
 
-Smart Crop Doctor is an AI-powered agriculture intelligence application designed to assist farmers in predicting crop diseases, analyzing crop health, receiving AI-generated treatment recommendations, visualizing agricultural analytics, and providing feedback to improve the system. Administrators can also monitor key insights through a dedicated panel. This application is built to be professional, modern, responsive, and suitable for AI competitions.
+This platform features a premium dark theme, glassmorphic card overlays, responsive layouts, and automatic database seeding from crop data to present visual insights instantly.
 
-## Features
+---
 
-*   **AI Crop Disease Prediction:** Utilizes machine learning models to predict diseases based on environmental factors (temperature, humidity, rainfall).
-*   **Image-Based Crop Disease Detection:** Allows users to upload crop leaf images for AI-powered disease detection and confidence scoring.
-*   **AI Recommendation Engine:** Provides detailed causes, symptoms, treatments, prevention methods, and expert farmer advice using the Google Gemini API.
-*   **Data Analytics Dashboard:** Interactive dashboards with KPI cards and Plotly charts to visualize disease distribution, monthly trends, crop-wise analysis, and prediction accuracy.
-*   **Weather Impact Analysis:** Integrates with the OpenWeather API to display real-time weather data and generate disease risk scores with alerts for farmers.
-*   **Feedback Loop System:** Enables farmers to provide feedback on predictions, rate recommendations, and submit comments, creating a retraining-ready dataset.
-*   **Admin Dashboard:** A comprehensive panel for administrators to monitor total users, predictions, feedback, accuracy trends, and export reports.
-*   **Modern UI Design:** Professional, responsive interface with a modern agriculture theme, glassmorphism cards, gradient headers, and animated metrics.
+## 🌟 Features
 
-## Tech Stack
+*   **🌐 Multilingual User Interface:** Complete localized translations for landing page details, metrics, and guides in **English**, **Telugu (తెలుగు)**, and **Hindi (हिंदी)**.
+*   **📸 Image-Based Crop Disease Diagnosis (Vision AI):** Upload a leaf photo to get diagnostic predictions with confidence levels using Vision AI.
+*   **🌡️ Environmental Disease Risk Prediction:** Input local temperature, humidity, and rainfall to predict active fungal or bacterial disease risks using a trained Random Forest model.
+*   **🤖 AI Advisory Chatbot:** Interactive chat window powered by Groq Llama models supporting simple conversational advice on soil health, pest control, irrigation, and diseases.
+*   **📋 Structured recommendations:** Leverages Groq API (`llama-3.3-70b-versatile`) to generate simple, practical, and empathetic farmer guidelines (Cause → Symptoms → Treatment → Prevention → General Advice).
+*   **📊 Analytics Dashboard:** Interactive Plotly charts showing disease prevalence across temperature/humidity, monthly distribution, and record shares. Emojis and colors (`DISEASE_COLOR_MAP`) are visually unified.
+*   **💬 Farmer Feedback Loop:** Submit feedback on predictions to record correctness and ratings. Already-reviewed items display read-only summary badges.
+*   **☁️ Weather Risk Indicators:** Local weather widget in the sidebar showing temp, humidity, risk alerts, and suggestions.
+*   **⚡ Zero-Config Database Seeding:** Automatically parses the `crop_data.csv` dataset on startup to seed SQLite tables with 6 users, 150 predictions, and 86 feedback entries to populate charts immediately.
 
-*   **Frontend:** Streamlit
-*   **Backend:** Python
-*   **Database:** PostgreSQL (primary), SQLite (fallback for local development)
-*   **Machine Learning:** Scikit-learn, TensorFlow/Keras (for image processing)
-*   **Data Analysis:** Pandas, NumPy
-*   **Visualization:** Plotly
-*   **AI:** Google Gemini API
-*   **Deployment:** Streamlit Cloud
+---
 
-## Folder Structure
+## 🛠️ Folder Structure
 
 ```
 smart_crop_doctor/
-├── app.py
-├── database.py
-├── feedback_db.py
-├── requirements.txt
+├── app.py                     # Main application entry point
+├── database.py                # Database models and CSV seeding logic
+├── requirements.txt           # Python library requirements
+├── predict_image.py           # Image analysis prediction engine
+├── recommendation_engine.py   # Groq recommendations compiler
+├── weather_module.py          # Weather APIs & disease risk rules
 ├── .streamlit/
-│   └── config.toml
+│   └── config.toml            # Streamlit configurations (sidebar layout controls)
 ├── models/
-│   ├── disease_model.pkl
-│   └── train_model.py
+│   ├── disease_model.pkl      # Trained Random Forest classifier
+│   └── train_model.py         # Environmental model training script
 ├── data/
-│   ├── crop_data.csv
-│   └── feedback_data.csv
+│   └── crop_data.csv          # Field crop records dataset
 ├── pages/
-│   ├── dashboard.py
-│   ├── disease_prediction.py
-│   ├── recommendations.py
-│   ├── feedback.py
-│   └── admin.py
-├── assets/
-│   ├── logo.png
-│   └── styles.css
-├── preprocessing.py
-├── predict_image.py
-├── recommendation_engine.py
-├── weather_module.py
+│   ├── dashboard.py           # Analytics charts and summaries
+│   ├── disease_prediction.py  # Image upload & ML diagnostic forms
+│   ├── advisory_chat.py       # AI farming advisory chatbot
+│   └── feedback.py            # Farmer prediction feedback list
+└── assets/
+    └── styles.css             # Premium custom stylesheets and animations
 ```
 
-## Setup and Installation
+---
 
-1.  **Clone the repository:**
-    ```bash
-    git clone https://github.com/yourusername/smart_crop_doctor.git
-    cd smart_crop_doctor
-    ```
+## 🚀 Setup and Installation
 
-2.  **Create a virtual environment (recommended):**
-    ```bash
-    python -m venv venv
-    source venv/bin/activate  # On Windows: .\venv\Scripts\activate
-    ```
+### 1. Clone the repository
+```bash
+git clone https://github.com/Manideep0704/smart_Crop_ai.git
+cd smart_crop_doctor
+```
 
-3.  **Install dependencies:**
-    ```bash
-    pip install -r requirements.txt
-    ```
+### 2. Create a virtual environment
+```bash
+python -m venv venv
+# On Linux/macOS:
+source venv/bin/activate  
+# On Windows:
+.\venv\Scripts\activate
+```
 
-4.  **Environment Variables:**
-    Create a `.env` file in the root directory and add your API keys:
-    ```
-    GEMINI_API_KEY="YOUR_GEMINI_API_KEY"
-    OPENWEATHER_API_KEY="YOUR_OPENWEATHER_API_KEY"
-    DATABASE_URL="postgresql://user:password@host:port/dbname" # Optional, defaults to SQLite
-    ```
+### 3. Install dependencies
+```bash
+pip install -r requirements.txt
+```
 
-5.  **Initialize Database:**
-    The application will automatically initialize an SQLite database if `DATABASE_URL` is not set. For PostgreSQL, ensure your database is running and accessible.
+### 4. Configure Environment Variables
+Create a `.env` file in the root directory:
+```
+GROQ_API_KEY="YOUR_GROQ_API_KEY"
+OPENWEATHER_API_KEY="YOUR_OPENWEATHER_API_KEY" # Optional
+```
 
-6.  **Train ML Model:**
-    Run the training script to generate a synthetic dataset and train the initial disease prediction model:
-    ```bash
-    python models/train_model.py
-    ```
-
-## Running the Application
-
-To run the Streamlit application, execute:
-
+### 5. Running the Application
+To run the Streamlit server, execute:
 ```bash
 streamlit run app.py
 ```
+The application will open in your web browser at `http://localhost:8501`.
 
-The application will open in your web browser.
+---
 
-## Usage
+## 🔮 Model Training
+The environmental prediction tab utilizes a trained Random Forest model. If you want to regenerate the model or dataset, run:
+```bash
+python models/train_model.py
+```
 
-*   **Home:** Overview of the platform.
-*   **Disease Prediction:** Use image upload or environmental data to get disease diagnoses and AI recommendations.
-*   **Analytics Dashboard:** View key performance indicators and interactive charts.
-*   **Farmer Feedback:** Provide feedback on predictions to help improve the AI model.
-*   **Admin Panel:** (For administrators) Manage users, view detailed analytics, and export data.
+---
 
-## Deployment to Streamlit Cloud
-
-1.  **Push to GitHub:** Ensure your project is pushed to a GitHub repository.
-2.  **Streamlit Cloud:** Go to [Streamlit Cloud](https://share.streamlit.io/) and log in.
-3.  **New App:** Click on "New app" and select your repository, branch, and `app.py` as the main file.
-4.  **Advanced Settings:** Add your `GEMINI_API_KEY`, `OPENWEATHER_API_KEY`, and `DATABASE_URL` (if using PostgreSQL) as secrets.
-5.  **Deploy!** Click "Deploy!" to launch your application.
-
-## Contributing
-
-We welcome contributions! Please feel free to fork the repository, create a new branch, and submit a pull request.
-
-## License
-
-This project is licensed under the MIT License.
-
-## Contact
-
-For any inquiries, please contact [your-email@example.com].
+## 🚀 Deployment to Streamlit Cloud
+1. Push changes to your GitHub repository:
+   ```bash
+   git add .
+   git commit -m "Configure production setup"
+   git push origin main
+   ```
+2. Link your repository in [Streamlit Cloud](https://share.streamlit.io/).
+3. Add your `GROQ_API_KEY` under the app settings' **Secrets** panel.
