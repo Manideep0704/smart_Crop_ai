@@ -124,8 +124,10 @@ def show_feedback_page():
 
                         if st.button("📤 Submit Feedback", key=f"btn_{pred.id}", use_container_width=True):
                             correct_bool = "Yes" in is_correct
-                            # Assign to mock farmer ravi for local demo
-                            create_feedback(db, owner_id=1, prediction_id=pred.id,
+                            from database import User
+                            farmer = db.query(User).filter(User.is_admin == False).first()
+                            farmer_id = farmer.id if farmer else 1
+                            create_feedback(db, owner_id=farmer_id, prediction_id=pred.id,
                                             is_correct=correct_bool, rating=rating, comment=comment)
                             st.success("🎉 Thank you! Your feedback helps improve the AI for all farmers.")
                             st.rerun()

@@ -212,7 +212,10 @@ def show_prediction_page(language="English"):
 
                     # Save to DB
                     db = SessionLocal()
-                    pred = create_prediction(db, owner_id=1, crop_type="General",
+                    from database import User
+                    farmer = db.query(User).filter(User.is_admin == False).first()
+                    farmer_id = farmer.id if farmer else 1
+                    pred = create_prediction(db, owner_id=farmer_id, crop_type="General",
                                              disease_predicted=disease, confidence_score=confidence_score)
 
                     with st.spinner("📋 Generating recommendations..."):
@@ -263,7 +266,10 @@ def show_prediction_page(language="English"):
 
                 # Save to DB
                 db = SessionLocal()
-                pred = create_prediction(db, owner_id=1, crop_type="General",
+                from database import User
+                farmer = db.query(User).filter(User.is_admin == False).first()
+                farmer_id = farmer.id if farmer else 1
+                pred = create_prediction(db, owner_id=farmer_id, crop_type="General",
                                          disease_predicted=prediction, confidence_score=1.0,
                                          temperature=temp, humidity=hum, rainfall=rain)
 
